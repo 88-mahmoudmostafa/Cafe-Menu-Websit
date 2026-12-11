@@ -1,0 +1,806 @@
+      /* الخطوط */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+        :root {
+            --primary: #c59d5f; /* ذهبي راقي */
+            --dark: #121212;
+        }
+
+        body { margin: 0; font-family: 'Cairo', sans-serif; }
+
+        /* الهيدر */
+        .header {
+            background: #fff;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* اللوجو والاسم */
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-circle {
+            width: 42px;
+            height: 42px;
+            background: var(--dark);
+            color: var(--primary);
+            border-radius: 12px; /* شكل منحني عصري */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 22px;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .brand-name {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .name-ar {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        .name-en {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        /* القائمة (المنيو) */
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        /* تعديلات الموبايل (أهم جزء) */
+        @media (max-width: 600px) {
+            .header { height: 60px; padding: 0 15px; }
+            .logo-circle { width: 35px; height: 35px; font-size: 18px; }
+            .name-ar { font-size: 17px; }
+            .nav-menu { gap: 12px; } /* تضييق المسافات للموبايل */
+            .nav-menu a { font-size: 12px; }
+        }
+        .hero-section {
+        height: 90vh; /* طول الواجهة */
+        background: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1500') center/cover no-repeat;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        overflow: hidden;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8));
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 0 20px;
+        max-width: 800px;
+    }
+
+    .welcome-tag {
+        color: var(--primary);
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-size: 14px;
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 3.5rem;
+        font-weight: 900;
+        line-height: 1.2;
+        margin: 0 0 20px;
+    }
+
+    .highlight { color: var(--primary); }
+
+    .hero-content p {
+        font-size: 1.2rem;
+        color: #ddd;
+        margin-bottom: 35px;
+        line-height: 1.6;
+    }
+
+    /* الأزرار */
+    .hero-btns {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-outline {
+        border: 2px solid #fff;
+        color: #fff;
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-primary:hover { transform: scale(1.05); background: #b08b4f; }
+    .btn-outline:hover { background: #fff; color: #000; }
+
+    /* أهم جزء: تعديلات الموبايل */
+    @media (max-width: 600px) {
+        .hero-section { height: 80vh; }
+        .hero-content h1 { font-size: 2.2rem; }
+        .hero-content p { font-size: 1rem; }
+        .hero-btns { flex-direction: column; gap: 10px; padding: 0 40px; }
+        .btn-primary, .btn-outline { padding: 12px 25px; width: 100%; box-sizing: border-box; }
+    }
+
+    .divider-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 50px 0; /* مسافة فوق وتحت الخط */
+        position: relative;
+        padding: 0 10%;
+    }
+
+    .custom-hr {
+        flex: 1;
+        border: 0;
+        height: 1px;
+        background: linear-gradient(to right, transparent, #ccc, transparent);
+    }
+
+    /* تنسيق الحاوية الرئيسية */
+.separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 40px 0;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* تنسيق الخطوط الجانبية */
+.line {
+    height: 2px;
+    flex-grow: 1;
+    background-color: #e0e0e0; /* لون هادي مش فاقع */
+    max-width: 150px; /* طول الخط عشان ميبقاش عريض زيادة على الشاشة */
+}
+
+/* تنسيق دائرة اللوجو في المنتصف */
+.logo-wrapper {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #c59d5f; /* اللون الذهبي الخاص بجود */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 20px;
+    background-color: #fff;
+}
+
+/* حرف اللوجو */
+.logo-text {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    color: #1a1a1b;
+}
+
+/* تحسينات الموبايل */
+@media (max-width: 480px) {
+    .line {
+        max-width: 60px; /* تصغير الخط في الموبايل عشان ميزحمش الشاشة */
+    }
+    .logo-wrapper {
+        width: 40px;
+        height: 40px;
+    }
+    .logo-text {
+        font-size: 18px;
+    }
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* كارتين جنب بعض للموبايل */
+    gap: 15px;
+    padding: 15px;
+}
+
+.menu-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #f2f2f2;
+    transition: 0.3s;
+}
+
+.menu-card img {
+    width: 100%;
+    height: 110px; /* ارتفاع مناسب للموبايل */
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.menu-card h4 {
+    margin: 8px 0 4px;
+    font-size: 13px;
+    color: #222;
+    white-space: nowrap; /* عشان الاسم ميبوظش السطر */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.menu-card .price {
+    display: block;
+    color: #c59d5f;
+    font-weight: 900;
+    font-size: 14px;
+}
+
+/* للشاشات الكبيرة (كمبيوتر) نخليهم 4 كروت */
+@media (min-width: 768px) {
+    .menu-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        padding: 40px;
+    }
+    .menu-card img { height: 200px; }
+    .menu-card h4 { font-size: 18px; }
+}
+/* الحاوية الخارجية لضمان التوسط */
+.filter-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 20px 10px;
+    background-color: #fdfdfd;
+}
+
+/* حاوية الأزرار */
+.filter-container {
+    display: flex;
+    background: #f1f1f1; /* أرضية رمادية خفيفة */
+    padding: 5px;
+    border-radius: 50px;
+    gap: 5px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* ستايل الزرار نفسه */
+.filter-item {
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+/* الزرار النشط (Active) */
+.filter-item.active {
+    background: #fff; /* خلفية بيضاء للزر المختار */
+    color: #c59d5f; /* اللون الذهبي */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.filter-item .icon {
+    font-size: 16px;
+}
+
+/* تعديل للموبايل الصغير جداً */
+@media (max-width: 380px) {
+    .filter-item {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+}
+
+.pdf-download-container {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #1a1a1b; /* أسود فخم */
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    border: 2px solid #c59d5f; /* إطار ذهبي */
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.pdf-btn:hover {
+    background: #c59d5f;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.pdf-icon {
+    font-size: 24px;
+}
+
+/* للموبايل */
+@media (max-width: 480px) {
+    .pdf-btn {
+        width: 100%; /* الزرار ياخد عرض الشاشة في الموبايل */
+        justify-content: center;
+        font-size: 16px;
+    }
+}
+/* الحاوية الأساسية */
+.fixed-pdf-container {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    z-index: 10000;
+}
+
+/* ستايل الزرار العائم */
+.pdf-floating-btn {
+    flex: 1; /* عشان الزرارين يكونوا نفس المقاس */
+    max-width: 180px;
+    display: flex;
+    align-items: center;
+    background: #1a1a1b;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 15px;
+    border: 1px solid #c59d5f;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: 0.3s transform ease;
+}
+
+.pdf-floating-btn:active {
+    transform: scale(0.95); /* تأثير عند الضغط */
+}
+
+/* الأيقونة */
+.pdf-icon {
+    font-size: 22px;
+    margin-left: 10px;
+    background: rgba(197, 157, 95, 0.2);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+/* النصوص */
+.pdf-text {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.small-txt {
+    font-size: 10px;
+    color: #aaa;
+}
+
+.main-txt {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* تمييز زرار الكافيه بلون خفيف */
+.cafe-btn {
+    border-color: #c59d5f;
+}
+
+/* الموبايل الصغير */
+@media (max-width: 360px) {
+    .main-txt { font-size: 12px; }
+    .pdf-icon { width: 30px; height: 30px; font-size: 18px; }
+}/* حاوية الأزرار الثابتة */
+.fixed-stack-pdf {
+    position: fixed;
+    bottom: 20px;
+    left: 15px; /* ثابت على اليسار */
+    display: flex;
+    flex-direction: column; /* فوق بعض */
+    gap: 8px; /* مسافة بسيطة بينهم */
+    z-index: 10000;
+}
+
+/* ستايل الزرار الصغير */
+.mini-pdf-btn {
+    display: flex;
+    align-items: center;
+    background: rgba(26, 26, 27, 0.9); /* أسود شفاف شوية */
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #c59d5f;
+    backdrop-filter: blur(5px);
+    transition: 0.2s;
+    min-width: 120px;
+}
+
+/* الأيقونة الصغيرة */
+.mini-icon {
+    font-size: 16px;
+    margin-left: 8px;
+}
+
+/* النص الصغير */
+.mini-text {
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* تأثير عند الضغط */
+.mini-pdf-btn:active {
+    transform: scale(0.95);
+    background: #c59d5f;
+}
+
+/* للموبايل الصغير جداً */
+@media (max-width: 480px) {
+    .mini-pdf-btn {
+        padding: 5px 10px;
+        min-width: 100px;
+    }
+}
+
+/* الحاوية داخل الصفحة */
+.page-menu-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 40px auto;
+    padding: 20px;
+    max-width: 300px; /* تحديد العرض عشان ميبقوش كبار زيادة */
+    background: #fdfdfd;
+    border-radius: 15px;
+    border: 1px dashed #c59d5f; /* إطار منقط شيك */
+}
+
+.box-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+/* ستايل الزرار داخل الصفحة */
+.page-pdf-link {
+    display: flex;
+    align-items: center;
+    width: 100%; /* ياخد عرض الحاوية */
+    background: #fff;
+    color: #1a1a1b;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.p-icon {
+    font-size: 20px;
+    margin-left: 12px;
+}
+
+.p-text {
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* تأثير عند المرور أو الضغط */
+.page-pdf-link:hover {
+    border-color: #c59d5f;
+    background: #fafafa;
+    transform: translateX(-5px); /* حركة بسيطة لليمين/اليسار */
+}
+
+/* للموبايل */
+@media (max-width: 480px) {
+    .page-menu-box {
+        max-width: 90%; /* ياخد مساحة أكبر في الموبايل */
+    }
+}
+.main-footer {
+    background: #1a1a1b;
+    color: #fff;
+    padding: 40px 20px 100px 20px; /* زيادة التباعد من تحت عشان الزراير الثابتة */
+    text-align: center;
+    font-family: 'Cairo', sans-serif;
+}
+
+.contact-info h3 {
+    color: #c59d5f;
+    margin-bottom: 10px;
+}
+
+.work-hours {
+    margin: 15px 0;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.social-links {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #c59d5f;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.copyright {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    font-size: 12px;
+    color: #666;
+}
+
+.order-form-section {
+    padding: 40px 20px;
+    background: #f9f9f9;
+}
+
+.form-card {
+    background: #fff;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    text-align: right;
+}
+
+.form-card h3 {
+    color: #1a1a1b;
+    margin-bottom: 5px;
+}
+
+.form-card p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    box-sizing: border-box;
+    background: #fafafa;
+    outline: none;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    border-color: #c59d5f;
+    background: #fff;
+}
+
+.send-order-btn {
+    width: 100%;
+    background: #25d366; /* لون الواتساب */
+    color: #fff;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.send-order-btn:hover {
+    background: #128c7e;
+    transform: translateY(-2px);
+}
+html {
+    scroll-behavior: smooth; /* الحركة الناعمة */
+}
+
+/* إضافة مساحة فوق القسم عشان الهيدر ميتغطيش عليه */
+section {
+    scroll-margin-top: 80px; 
+}
+
+/* تنسيق الهيدر الأساسي */
+.header {
+    background: #1a1a1b;
+    border-bottom: 2px solid #c59d5f;
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    padding: 10px 0;
+}
+
+/* الحاوية اللي جامعة اللوجو واللينكات */
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* اللوجو في طرف واللينكات في طرف */
+    align-items: center;
+    padding: 0 15px;
+}
+
+/* تنسيق منطقة اللوجو والاسم */
+.brand-box {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 10px;
+}
+
+.logo-circle {
+    width: 40px;
+    height: 40px;
+    background: #c59d5f;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 20px;
+}
+
+.brand-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.name-ar {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.name-en {
+    color: #c59d5f;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* تنسيق اللينكات */
+nav {
+    display: flex;
+    gap: 8px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #c59d5f;
+    background: rgba(197, 157, 95, 0.1);
+}
+
+/* ظبط الشكل للموبايلات الصغيرة */
+@media (max-width: 480px) {
+    .header-container {
+        flex-direction: column; /* اللوجو فوق واللينكات تحت لو الشاشة ضيقة جداً */
+        gap: 10px;
+    }
+    
+    .name-ar { font-size: 16px; }
+    nav a { font-size: 11px; padding: 5px 8px; }
+}

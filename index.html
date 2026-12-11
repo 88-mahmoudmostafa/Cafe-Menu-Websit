@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good</title>
+    <link rel="stylesheet" href="coding/index.css">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="brand-box">
+                <div class="logo-circle">G</div>
+                <div class="brand-name">
+                    <span class="name-ar">جود</span>
+                    <span class="name-en">Good Cafe</span>
+                </div>
+            </a>
+
+           <nav>
+    <a href="#menu-section">المنيو</a>
+    <a href="#order-section">اطلب الآن</a>
+    <a href="#contact-section">تواصل معنا</a>
+</nav>
+        </div>
+    </header>
+
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="welcome-tag">أهلاً بك في جود</span>
+        <h1>حيث يلتقي المذاق <br> <span class="highlight">بالروقان</span></h1>
+        <p>استمتع بأفضل أنواع القهوة المختصة وأشهى الأطباق المحضرة بكل حب.</p>
+        
+        <div class="hero-btns">
+            <a href="#menu" class="btn-primary">استكشف المنيو</a>
+            <a href="https://wa.me/201009837629" class="btn-outline">اطلب دليفري</a>
+        </div>
+    </div>
+</section>
+<div class="separator">
+    <div class="line"></div>
+    <div class="logo-wrapper">
+        <span class="logo-text">G</span>
+    </div>
+    <div class="line"></div>
+</div>
+<div class="filter-wrapper">
+    <div class="filter-container">
+        <button class="filter-item active" onclick="filterMenu('all', this)">
+            <span class="icon">✨</span> الكل
+        </button>
+        <button class="filter-item" onclick="filterMenu('food', this)">
+            <span class="icon">🍔</span> مطعم
+        </button>
+        <button class="filter-item" onclick="filterMenu('drinks', this)">
+            <span class="icon">☕</span> كافيه
+        </button>
+    </div>
+</div>
+
+<div class="menu-grid" id="menuGrid">
+    
+    <div class="menu-card food">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300" alt="burger">
+        <h4>برجر كلاسيك</h4>
+        <span class="price">140ج</span>
+    </div>
+    <div class="menu-card food">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300" alt="pizza">
+        <h4>بيتزا مارجريتا</h4>
+        <span class="price">110ج</span>
+    </div>
+    <div class="menu-card food">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300" alt="pizza">
+        <h4>بيتزا ببروني</h4>
+        <span class="price">135ج</span>
+    </div>
+    <div class="menu-card food">
+        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=300" alt="pasta">
+        <h4>باستا وايت صوص</h4>
+        <span class="price">95ج</span>
+    </div>
+    <div class="menu-card food">
+        <img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?w=300" alt="chicken">
+        <h4>تشيكن رول</h4>
+        <span class="price">120ج</span>
+    </div>
+    
+    <div class="menu-card food">
+        <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=300" alt="calzone">
+        <h4>كالزوني لحم</h4>
+        <span class="price">115ج</span>
+    </div>
+    <div class="menu-card food">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=300" alt="steak">
+        <h4>ستيك مشوي</h4>
+        <span class="price">280ج</span>
+    </div>
+
+   
+    <div class="menu-card drinks">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300" alt="cap">
+        <h4>كابتشينو</h4>
+        <span class="price">60ج</span>
+    </div>
+    
+    <div class="menu-card drinks">
+        <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=300" alt="espresso">
+        <h4>إسبريسو</h4>
+        <span class="price">40ج</span>
+    </div>
+    <div class="menu-card drinks">
+        <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=300" alt="mocha">
+        <h4>أيس موكا</h4>
+        <span class="price">80ج</span>
+    </div>
+    <div class="menu-card drinks">
+        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=300" alt="tea">
+        <h4>شاي منعنع</h4>
+        <span class="price">25ج</span>
+    </div>
+    <div class="menu-card drinks">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=300" alt="shake">
+        <h4>ميلك شيك شوكولاتة</h4>
+        <span class="price">90ج</span>
+    </div>
+    
+
+</div>
+
+<script>
+function filterMenu(category) {
+    const cards = document.querySelectorAll('.menu-card');
+    const btns = document.querySelectorAll('.filter-btn');
+
+    // تغيير شكل الزر النشط
+    btns.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    // الفلترة
+    cards.forEach(card => {
+        if (category === 'all') {
+            card.style.display = 'block';
+        } else {
+            if (card.classList.contains(category)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        }
+    });
+}
+
+function filterMenu(category, btn) {
+    // 1. تغيير شكل الزرار (Active)
+    const allBtns = document.querySelectorAll('.filter-item');
+    allBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // 2. تصفية الكروت
+    const cards = document.querySelectorAll('.menu-card');
+    cards.forEach(card => {
+        card.style.display = 'none'; // اخفي الكل أولاً
+        if (category === 'all' || card.classList.contains(category)) {
+            card.style.display = 'block'; // اظهر المطلوب
+        }
+    });
+}
+</script>
+<section id="menu-section">
+    </section>
+<div class="fixed-stack-pdf">
+    <a href="coding/بيج بسيط مشروبات قائمة طعام.pdf" target="_blank" class="mini-pdf-btn">
+        <span class="mini-icon">☕</span>
+        <span class="mini-text">منيو الكافيه</span>
+    </a>
+    <a href="coding/Black Modern Food Menu Portrait.pdf" target="_blank" class="mini-pdf-btn">
+
+        <span class="mini-icon">🍔</span>
+        <span class="mini-text">منيو المطعم</span>
+    </a>
+</div>
+
+<div class="page-menu-box">
+    <h3 class="box-title">تحميل القائمة كاملة</h3>
+    
+    <a href="coding/Black Modern Food Menu Portrait.pdf" target="_blank" class="page-pdf-link">
+        <span class="p-icon">🍔</span>
+        <span class="p-text">قائمة الوجبات (PDF)</span>
+    </a>
+
+    <a href="coding/بيج بسيط مشروبات قائمة طعام.pdf" target="_blank" class="page-pdf-link">
+        <span class="p-icon">☕</span>
+        <span class="p-text">قائمة المشروبات (PDF)</span>
+    </a>
+</div>
+
+<section id="order-section">
+    </section>
+<section class="order-form-section">
+    <div class="form-card">
+        <h3>🚀 اطلب من مكانك</h3>
+        <p>مفيش داعي تنادي الويتر، اطلب واحنا هنجيلك</p>
+        
+        <div class="input-group">
+            <label>الاسم الكريم</label>
+            <input type="text" id="cust_name" placeholder="اكتب اسمك هنا">
+        </div>
+
+        <div class="input-group">
+            <label>رقم التربيزة</label>
+            <input type="number" id="table_num" placeholder="رقم التربيزة اللي قاعد عليها">
+        </div>
+
+        <div class="input-group">
+            <label>طلبك الجميل</label>
+            <textarea id="order_details" rows="3" placeholder="مثلاً: 2 برجر، 1 لاتيه.."></textarea>
+        </div>
+
+        <button onclick="sendOrder()" class="send-order-btn">
+            إرسال الطلب عبر واتساب 💬
+        </button>
+    </div>
+</section>
+<script>
+function sendOrder() {
+    const name = document.getElementById('cust_name').value;
+    const table = document.getElementById('table_num').value;
+    const order = document.getElementById('order_details').value;
+    const phoneNumber = "201009837629"; // رقم واتساب المطعم
+
+    if(name == "" || table == "" || order == "") {
+        alert("يا فندم كمل البيانات عشان نقدر نخدمك!");
+        return;
+    }
+
+    // تجهيز نص الرسالة
+    const message = `طلب جديد من مطعم جود:%0A` +
+                    `👤 الاسم: ${name}%0A` +
+                    `🪑 رقم التربيزة: ${table}%0A` +
+                    `🛒 الطلب: ${order}`;
+
+    // فتح واتساب بالرسالة
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+}
+
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        // هنا حط كود قفل المنيو بتاعتك لو موجودة
+        // مثال: document.querySelector(".mobile-menu").style.display = "none";
+    });
+});
+</script>
+
+
+
+
+<footer id="contact-section">
+    </footer>
+<footer class="main-footer">
+    <div class="contact-info">
+        <h3>📍 مكاننا ميتوهش</h3>
+        <p>شارع جود الرئيسي - بجوار مول العرب</p>
+        <div class="work-hours">
+            <span>🕒 مفتوح من 10:00 ص حتى 01:00 ص</span>
+        </div>
+    </div>
+    
+    <div class="social-links">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="https://wa.me/201009837629">WhatsApp</a>
+    </div>
+
+    <div class="copyright">
+        <p>© 2024 جميع الحقوق محفوظة لـ <strong>مطعم وكافيه جود</strong></p>
+    </div>
+</footer>
+
+
+
+</body>
+</html>
